@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "start": "node exp6.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
