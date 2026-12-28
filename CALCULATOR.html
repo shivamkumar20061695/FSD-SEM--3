@@ -3,50 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculator</title>
 </head>
 <body>
     <script>
     function calculate() {
-        let a = Number(document.getElementById("Num1").value);
-        let b = Number(document.getElementById("Num2").value);
-        let c = document.getElementById("operator").value;
+        const rawA = document.getElementById("Num1").value.trim();
+        const rawB = document.getElementById("Num2").value.trim();
+        const c = document.getElementById("operator").value;
+        const output = document.getElementById("result");
 
-        let result;
-
-        if (a == null || b == 0 || a == 0 || b == null) {
-            window.alert("Please Enter the number");
+        if (rawA === "" || rawB === "") {
+            output.textContent = "Please enter both numbers.";
             return;
         }
 
-        if (c == "+") {
+        const a = Number(rawA);
+        const b = Number(rawB);
+
+        if (Number.isNaN(a) || Number.isNaN(b)) {
+            output.textContent = "Please enter valid numbers.";
+            return;
+        }
+
+        let result;
+
+        if (c === "+") {
             result = a + b;
-        } 
-        else if (c == "-") {
+        }
+        else if (c === "-") {
             result = a - b;
-        } 
-        else if (c == "*") {
+        }
+        else if (c === "*") {
             result = a * b;
-        } 
-        else if (c == "/") {
+        }
+        else if (c === "/") {
+            if (b === 0) {
+                output.textContent = "Cannot divide by zero.";
+                return;
+            }
             result = a / b;
         }
 
-        document.write("Result = " + result);
+        output.textContent = "Result = " + result;
     }
     </script>
 
-    <label>Enter no 1:</label>
+    <label for="Num1">Enter no 1:</label>
     <input type="number" id="Num1">
 
     <br><br>
 
-    <label>Enter no 2:</label>
+    <label for="Num2">Enter no 2:</label>
     <input type="number" id="Num2">
 
     <br><br>
 
-    <label>Operation:</label>
+    <label for="operator">Operation:</label>
     <select id="operator">
         <option value="+">+</option>
         <option value="-">-</option>
@@ -57,5 +70,6 @@
     <br><br>
 
     <button onclick="calculate()">Calculate</button>
+    <p id="result" aria-live="polite"></p>
 </body>
 </html>
