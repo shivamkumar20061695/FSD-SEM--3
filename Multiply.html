@@ -44,19 +44,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Multiply Two Numbers</title>
 </head>
 
 <body>
+    <p id="result" aria-live="polite"></p>
     <script>
-        let a = Number(prompt("enter no.1"));
-        let b = Number(prompt("enter no.2"));
-        let res = 1;
-        function result(a, b) {
-            res = a * b;
+        const rawA = prompt("Enter no. 1");
+        const rawB = prompt("Enter no. 2");
+        const output = document.getElementById("result");
+
+        function multiply(a, b) {
+            return a * b;
         }
-        result(a, b);
-        document.write(res);
+
+        if (rawA === null || rawB === null || rawA.trim() === "" || rawB.trim() === "") {
+            output.textContent = "Please enter both numbers.";
+        } else {
+            const a = Number(rawA);
+            const b = Number(rawB);
+
+            if (Number.isNaN(a) || Number.isNaN(b)) {
+                output.textContent = "Please enter valid numbers.";
+            } else {
+                output.textContent = "Product = " + multiply(a, b);
+            }
+        }
     </script>
 </body>
 
