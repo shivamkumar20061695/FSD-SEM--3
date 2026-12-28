@@ -7,14 +7,20 @@
     <title>MOUSEEVENTS</title>
     <link rel="stylesheet" href="EVENTS.css">
     <script>
-        function eventcall() {
-            alert("This is a mouse Event")
+        function logEvent(message) {
+            const status = document.getElementById("status");
+            if (status) {
+                status.textContent = "Last event: " + message;
+            }
         }
 
-        function eventhower() {
-            alert("This is mouse hower")
+        function eventCall() {
+            logEvent("button clicked (onclick)");
         }
 
+        function eventHover(eventName) {
+            logEvent("mouse event (" + eventName + ")");
+        }
     </script>
 </head>
 
@@ -24,32 +30,32 @@
     ->onclick
     ->ondblclick (double click pe)
     ->onmouseup
-    ->onmouse out
+    ->onmouseout
     ->onmouseover
-    ->oncontextmenu (rigt click pe)
+    ->oncontextmenu (right click pe)
     ->onmousedown
      -->
-    <div id="box" onmouseup="eventhower()">
-        <div id="box1" onmousedown="eventhower()">
-            <div id="box2" oncontextmenu="eventhower()">
-                <div id="box3" ondblclick="eventhower()">
-                    <!-- <div id="box4" onmouseout="eventhower()"> -->
-                        <div id="box5" onmouseover="eventhower()">
+    <p id="status" aria-live="polite">Last event: none</p>
+    <div id="box" onmouseup="eventHover('onmouseup')">
+        <div id="box1" onmousedown="eventHover('onmousedown')">
+            <div id="box2" oncontextmenu="eventHover('oncontextmenu')">
+                <div id="box3" ondblclick="eventHover('ondblclick')">
+                    <!-- <div id="box4" onmouseout="eventHover('onmouseout')"> -->
+                        <div id="box5" onmouseover="eventHover('onmouseover')">
                             <p id="para">
                                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deleniti quae optio iste
                                 saepe, eius vero alias. Aspernatur architecto adipisci iste mollitia excepturi, quas
                                 aut, libero fugiat ea optio tempora vitae.
                             </p>
 
-                            <button onclick="eventcall()">
+                            <button onclick="eventCall()">
                                 TOPIC
                             </button>
                         </div>
-                    </div>
+                    <!-- </div> -->
                 </div>
             </div>
         </div>
-
     </div>
 
 
