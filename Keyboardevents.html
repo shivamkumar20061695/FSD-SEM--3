@@ -3,26 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Keyboard Events</title>
     <link rel="stylesheet" href="keyboardevents.css">
 </head>
 <body>
     <div id="form">
-        <!-- <h1 id="h1">Keyboard Functions</h1>
-        <p> onkeydown</p>
-        <input type="text" onkeydown="alert(this.value);">
-        <p> onkeyup</p>
-        <input type="text" onkeyup="alert(this.value);">
-        <p> onkeypress</p>
-        <input type="text"  onkeypress="alert(this.value);"> -->
-
         <h1 id="h1">Keyboard Functions</h1>
-        <p> onkeydown</p>
-        <input type="text" onkeydown="document.getElementById('form').style.background=this.value">
-        <p> onkeyup</p>
-        <input type="text" onkeyup="document.getElementById('form').style.background=this.value">
-        <p> onkeypress</p>
-        <input type="text"  onkeypress="document.getElementById('form').style.background=this.value">
+        <label for="keydown-input">onkeydown</label>
+        <input id="keydown-input" type="text" placeholder="Type a color name" onkeydown="document.getElementById('form').style.background=this.value">
+        <label for="keyup-input">onkeyup</label>
+        <input id="keyup-input" type="text" placeholder="Type a color name" onkeyup="document.getElementById('form').style.background=this.value">
+        <label for="input-event">oninput</label>
+        <input id="input-event" type="text" placeholder="Type a color name" oninput="document.getElementById('form').style.background=this.value">
     </div>
 </body>
 </html>
