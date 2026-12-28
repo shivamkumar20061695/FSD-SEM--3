@@ -1,6 +1,11 @@
 {
+  "name": "fsd-sem-3",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full Stack Development (Semester 3) coursework, experiments, and web demos",
   "scripts": {
-    "start": "node exp6.js"
+    "start": "node exp6.js",
+    "start:exp5": "node exp5.js"
   },
   "dependencies": {
     "express": "^5.3.0"
