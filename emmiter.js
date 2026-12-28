@@ -8,7 +8,7 @@ button.on('click', () => {
 });
 
 button.on('Mouseover', () => {
-    console.log(`Mouse is over the button clicked!`);
+    console.log(`Mouse is over the button!`);
 });
 
 button.emit('click');
