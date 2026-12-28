@@ -9,6 +9,9 @@ const pagesDirectory = path.join(__dirname, 'pages');
 function servePage(res, fileName, pageName) {
     fs.readFile(path.join(pagesDirectory, fileName), 'utf8', (err, html) => {
         if (err) {
+            if (err.code === 'ENOENT') {
+                return res.status(404).send(`${pageName} page not found`);
+            }
             console.error(`Error reading ${pageName} page:`, err);
             return res.sendStatus(500);
         }
@@ -27,6 +30,10 @@ app.get('/about', (req, res) => {
 
 app.get('/contact', (req, res) => {
     servePage(res, 'contact.html', 'contact');
+});
+
+app.use((req, res) => {
+    res.status(404).send('Page not found');
 });
 
 app.listen(PORT, () => {
